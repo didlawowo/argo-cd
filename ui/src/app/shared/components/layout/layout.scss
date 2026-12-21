@@ -70,15 +70,16 @@
         height: 100dvh;
     }
 
-    .cd-layout .sb-page-wrapper {
+    .cd-layout .sb-page-wrapper,
+    .cd-layout .sb-page-wrapper__sidebar-collapsed {
         padding-left: 0;
     }
 
-    .cd-layout .page__top-bar {
+    .cd-layout .cd-layout__content .page__top-bar {
         left: 48px !important;
     }
 
-    .cd-layout .flex-top-bar {
+    .cd-layout .cd-layout__content .flex-top-bar {
         left: 0;
     }
 }
