@@ -1,4 +1,4 @@
-import {act, cleanup, render, screen} from '@testing-library/react';
+import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import * as React from 'react';
 
 import {services} from './shared/services';
@@ -37,6 +37,18 @@ describe('App layout', () => {
     afterAll(() => {
         jest.restoreAllMocks();
         window.matchMedia = matchMedia;
+    });
+
+    it('toggles mobile navigation and closes it when a section is selected', async () => {
+        app.history.replace('/applications');
+        render(<app.App />);
+        const menu = await screen.findByRole('button', {name: 'Navigation'});
+        expect(menu).toHaveAttribute('aria-expanded', 'false');
+        fireEvent.click(menu);
+        expect(menu).toHaveAttribute('aria-expanded', 'true');
+        fireEvent.click(screen.getByRole('link', {name: 'Settings'}));
+        expect(await screen.findByText('settings page')).toBeInTheDocument();
+        expect(menu).toHaveAttribute('aria-expanded', 'false');
     });
 
     it('keeps the sidebar and banner mounted across sections and updates the active item', async () => {

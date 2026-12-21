@@ -226,3 +226,51 @@
         display: none !important;
     }
 }
+
+@media (max-width: 640px) {
+    .applications-list {
+        padding: 8px;
+    }
+
+    .applications-tiles .applications-tiles__fields .columns.applications-tiles__field-value {
+        padding-right: 0;
+    }
+
+    .applications-list__toolbar-controls .search-bar__input input {
+        font-size: 16px;
+    }
+
+    .applications-list .applications-tiles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .applications-list .applications-tiles__actions {
+        display: flex;
+        padding: 0 12px;
+        gap: 6px;
+        font-size: 0;
+        height: 44px;
+        bottom: 12px;
+    }
+
+    .applications-tiles__actions .argo-button {
+        min-width: 48px;
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .applications-tiles__actions [qe-id='applications-tiles-button-sync'] {
+        flex: 1;
+        background: #007789;
+    }
+
+    .applications-tiles__actions [qe-id='applications-tiles-button-delete'] {
+        margin-left: 12px;
+    }
+
+    .applications-tiles .applications-tiles__wrapper:has(~ .applications-tiles__actions) {
+        padding-bottom: 62px;
+    }
+}

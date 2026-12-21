@@ -41,3 +41,44 @@
         width: 100%;
     }
 }
+
+.cd-layout__menu {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .cd-layout__menu {
+        display: block;
+        position: fixed;
+        inset: 3px auto auto 4px;
+        z-index: 11;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background: #0f2733;
+        color: white;
+    }
+
+    .cd-layout > .sidebar {
+        display: none;
+    }
+
+    .cd-layout--menu-open > .sidebar {
+        display: block;
+        z-index: 10;
+        padding-top: 40px;
+        height: 100dvh;
+    }
+
+    .cd-layout .sb-page-wrapper {
+        padding-left: 0;
+    }
+
+    .cd-layout .page__top-bar {
+        left: 48px !important;
+    }
+
+    .cd-layout .flex-top-bar {
+        left: 0;
+    }
+}
