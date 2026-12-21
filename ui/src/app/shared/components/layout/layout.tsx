@@ -22,6 +22,7 @@ export const ThemeWrapper = (props: {children: React.ReactNode; theme: string}) 
 };
 
 export const Layout = (props: LayoutProps) => {
+    const [menuOpen, setMenuOpen] = React.useState(false);
     const [theme] = useTheme({theme: props.pref.theme});
     React.useEffect(() => {
         if (theme) {
@@ -31,7 +32,16 @@ export const Layout = (props: LayoutProps) => {
 
     return (
         <div className={`theme-${theme}`}>
-            <div className={'cd-layout'}>
+            <div
+                className={menuOpen ? 'cd-layout cd-layout--menu-open' : 'cd-layout'}
+                onClickCapture={event => {
+                    if (menuOpen && (event.target as Element).closest('.sidebar a')) {
+                        setMenuOpen(false);
+                    }
+                }}>
+                <button type='button' className='cd-layout__menu' aria-label='Navigation' aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+                    <i aria-hidden='true' className={menuOpen ? 'fa fa-times' : 'fa fa-bars'} />
+                </button>
                 <Sidebar onVersionClick={props.onVersionClick} navItems={props.navItems} pref={props.pref} />
                 <div className={`cd-layout__content ${props.pref.hideSidebar ? 'cd-layout__content--sb-collapsed' : 'cd-layout__content--sb-expanded'} custom-styles`}>
                     {props.children}
